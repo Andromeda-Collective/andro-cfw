@@ -65,6 +65,8 @@ def cmd_init(args: argparse.Namespace) -> int:
         print(f"  Worker name : {session.worker_name}")
         print(f"  Worker URL  : {session.worker_url}")
     print(f"  Session file: {saved_path}")
+    print(f"\n  {COLOR_CYAN}📊 Live usage dashboard{COLOR_RESET}: open any worker URL above in your browser")
+    print(f"     to see today's request count vs. the 100k/day free quota, in real time.")
     print("\nUse it in your bot code (identical whether single- or multi-account):\n")
     print(f"  {COLOR_CYAN}from andro_cfw import CFWSession{COLOR_RESET}")
     print(f"  {COLOR_CYAN}session = CFWSession.load(){COLOR_RESET}")
@@ -120,6 +122,7 @@ def cmd_status(args: argparse.Namespace) -> int:
     else:
         print(f"Worker name : {session.worker_name}")
         print(f"Worker URL  : {session.worker_url}")
+    print(f"\n{COLOR_CYAN}Tip{COLOR_RESET}: open a worker URL in your browser to see its live usage dashboard.")
     return 0
 
 

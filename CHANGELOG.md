@@ -7,6 +7,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v3.0.2] - 2026-07-25
+
+### 🐛 Fixed
+- **Usage-dashboard KV namespace silently failing to provision**: `andro-cfw init` (and `add-account` / `serverless`) could deploy successfully while the "Provisioning usage-dashboard storage (Workers KV)..." step failed with only a generic warning and no visible reason, leaving the dashboard stuck on the "tracking unavailable" placeholder.
+  - The KV namespace is now created **inside the worker's own project directory** (the same `cwd` used by `wrangler deploy`), matching the working, already-proven deploy flow instead of running with no project/account context.
+  - Added an **automatic fallback** to the older `wrangler kv:namespace create` syntax for environments running a pre-3.60 `wrangler` version.
+  - On failure, the **real wrangler output is now printed** (dimmed, last ~15 lines) right after the warning, so the actual cause is visible instead of a silent black box.
+  - Broadened the namespace-ID parser to recognize TOML, JSON, and inline-array output formats emitted by different wrangler versions.
+
+### 🧪 Tests
+- Updated/added coverage for the two-attempt (modern + legacy syntax) KV provisioning fallback.
+
+---
+
+## [v3.0.1] - 2026-07-25
+
+### 🚀 Added
+- **Live Browser Usage Dashboard**:
+  - Visiting any deployed worker's URL directly in a browser now renders a polished, real-time dashboard instead of a plain health-check string.
+  - Shows today's request count, remaining quota, percentage used, a color-coded progress bar (green/amber/red), and a countdown until the next daily reset (00:00 UTC).
+  - Automatically detects browser visits via the `Accept: text/html` header; programmatic health checks (`andro-cfw check`, curl, monitoring tools) still receive the original lightweight plain-text response.
+  - Backed by a dedicated Cloudflare Workers KV namespace (`<worker-name>-usage`), automatically provisioned during `andro-cfw init` / `add-account` / `deploy-serverless` — no manual setup required.
+  - Fully best-effort and non-blocking: if KV provisioning fails or hits Cloudflare's free-tier limits, the worker still deploys and runs normally, and the dashboard falls back to a "tracking unavailable" placeholder instead of failing.
+- `andro-cfw init` and `andro-cfw status` now print a reminder pointing you to the new dashboard.
+
+### 🧪 Tests
+- Added test coverage for KV namespace provisioning (success, failure, and exception paths) and for graceful deploys when KV provisioning is unavailable.
+- Added template assertions verifying the dashboard markup and KV wiring ship correctly.
+
+---
+
 ## [v0.3.0] - 2026-07-25
 
 ### 🚀 Added

@@ -31,6 +31,7 @@ Cloudflare's edge network is reachable from restricted regions even when Telegra
 - 🔀 **Multi-Account Load Balancing** — Pool several Cloudflare accounts' free-tier quotas (100k req/day per account) with automatic failover and daily auto-resets.
 - ⚡ **Snippet & Webhook Generator (`andro-cfw serverless`)** — 1-command deployment of 100% serverless bots with interactive prompts.
 - 🔍 **Live Latency & Health Checks (`andro-cfw check`)** — Test live connection speed and Keep-Alive ping latency across deployed workers.
+- 📊 **Live Browser Usage Dashboard (New in v3.0.1)** — Just open your worker URL in a browser: a beautiful real-time panel shows today's request count, remaining quota, and a countdown to the next daily reset — zero configuration required.
 - 🔐 **Encrypted Session Storage** — Local session files are encrypted with Fernet (AES-128 + HMAC).
 
 ---
@@ -229,6 +230,21 @@ Output example:
     Status  : HTTP 200 OK (59.1 ms)
     Quota   : [available]
 ```
+
+---
+
+## 📊 Live Usage Dashboard (New in v3.0.1)
+
+Every worker deployed by `andro-cfw` now doubles as its own monitoring panel. Just open the worker URL (the same `https://andro-cfw-xxxxxxxx.workers.dev` link printed by `andro-cfw init`) in **any web browser**:
+
+- **Today's request count** vs. the Cloudflare Workers Free plan's **100,000 requests/day** quota.
+- **Remaining quota** and a live **percentage-used progress bar** (green → amber → red as you approach the limit).
+- **Countdown timer** until the quota automatically resets at `00:00 UTC`.
+- Zero setup: a small Cloudflare Workers KV namespace (`<worker-name>-usage`) is automatically created for you during `andro-cfw init` / `add-account` / `serverless` and bound to the worker.
+
+Programmatic tools (like `andro-cfw check`, curl, or uptime monitors) still get the original lightweight plain-text `200 OK` response — the rich dashboard only renders for real browser visits (detected via the `Accept: text/html` header).
+
+> **Note:** usage tracking is best-effort. If KV provisioning isn't available on your Cloudflare account (e.g. certain restricted/free-tier edge cases) the worker still deploys and works exactly as before — the dashboard just falls back to a "tracking unavailable" placeholder instead of live numbers.
 
 ---
 

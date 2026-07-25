@@ -16,3 +16,14 @@ def test_worker_template_file_validity():
     assert "/start" in content
     assert "/ping" in content
     assert "/status" in content
+
+    # v3.0.1: live usage dashboard + KV-backed request tracking
+    assert "USAGE_KV" in content
+    assert "renderDashboard" in content
+    assert "DAILY_QUOTA" in content
+
+
+def test_wrangler_toml_template_has_kv_placeholder():
+    tmpl = _load_template("wrangler.toml.tmpl")
+    assert "{worker_name}" in tmpl
+    assert "{kv_section}" in tmpl
