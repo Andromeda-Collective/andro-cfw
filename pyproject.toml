@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "andro-cfw"
-version = "3.0.2"
+version = "0.3.4"
 description = "Run Telegram bots from filtered/restricted regions via your own Cloudflare Worker proxy, with cross-platform auto Node.js setup, smart multi-account load balancing, and a live browser usage dashboard (no VPN required)."
 readme = "README.md"
 requires-python = ">=3.9"

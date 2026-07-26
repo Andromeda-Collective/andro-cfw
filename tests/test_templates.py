@@ -22,6 +22,12 @@ def test_worker_template_file_validity():
     assert "renderDashboard" in content
     assert "DAILY_QUOTA" in content
 
+    # v0.3.4: live-polling stats + recent-requests feed
+    assert "/api/usage" in content
+    assert "redactPath" in content
+    assert "RECENT_LIMIT" in content
+    assert "setInterval(poll" in content
+
 
 def test_wrangler_toml_template_has_kv_placeholder():
     tmpl = _load_template("wrangler.toml.tmpl")

@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v0.3.3] - 2026-07-25
+
+### 🎨 Changed
+- **Professional dashboard redesign**: the live browser usage panel got a full visual overhaul — a refined dark "transit map" theme (Space Grotesk + IBM Plex typography, copper/teal accent palette) showing an animated request path from *your bot → Cloudflare edge → Telegram*, a segmented quota gauge that shifts from calm green to amber to red as usage climbs, and clear at-a-glance stats (remaining quota, time until reset, reset time in UTC).
+- Footer now shows the exact UTC timestamp of the reading that's currently on screen.
+
+---
+
+## [v0.3.4] - 2026-07-25
+
+### 🚀 Added
+- **Live-updating dashboard, no page reload needed**: the dashboard now polls a small `GET /api/usage` JSON endpoint every 4 seconds and smoothly updates the request count, remaining quota, progress gauge, and status badge in place.
+- **Live "recent requests" feed**: shows the last 14 requests that passed through the proxy/webhook — method, path, HTTP status (color-coded), and a relative "Xs/Xm ago" timestamp that ticks up every second.
+- Bot tokens and `?token=` values are automatically redacted (e.g. `/bot***`) before anything is stored in KV or shown on the feed, so secrets never end up on screen or in storage.
+- New internal `GET /api/usage` endpoint (JSON: `count`, `dailyQuota`, `recent[]`, `available`) — excluded from usage counting and from the proxy itself.
+
+### 🎨 Changed
+- `USAGE_KV` now stores a small JSON object (`{ count, recent[] }`) per day instead of a bare counter, still within a single KV read + write per request (no extra KV write cost vs. before).
+
+---
+
 ## [v3.0.2] - 2026-07-25
 
 ### 🐛 Fixed
